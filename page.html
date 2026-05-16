@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOC Analyst E-Portfolio - Muhammad Norhakim</title>
+    <style>
+        :root {
+            --bg-cyber: #060b13;
+            --bg-card: #0d1527;
+            --bg-card-hover: #131e36;
+            --cyber-cyan: #00f2fe;
+            --cyber-blue: #3b82f6;
+            --text-neon: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-cyber: rgba(0, 242, 254, 0.2);
+            --border-glow: rgba(0, 242, 254, 0.4);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Courier New', monospace;
+            line-height: 1.7;
+            color: var(--text-muted);
+            background-color: var(--bg-cyber);
+            margin: 0;
+            padding: 0;
+            background-image: 
+                linear-gradient(rgba(0, 242, 254, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 254, 0.02) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            background: var(--bg-card);
+            padding: 50px;
+            box-shadow: 0 0 40px rgba(0, 242, 254, 0.1);
+            border-radius: 16px;
+            border: 1px solid var(--border-cyber);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--cyber-blue), var(--cyber-cyan));
+        }
+
+        /* Top Bar Info */
+        .terminal-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--cyber-cyan);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            border-bottom: 1px dashed var(--border-cyber);
+            padding-bottom: 10px;
+        }
+
+        /* Cover Page Styling */
+        .header-section {
+            text-align: center;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+            position: relative; /* Diperlukan untuk meletakkan gambar di penjuru */
+        }
+
+        .uni-name-ar {
+            font-size: 32px;
+            margin-bottom: 5px;
+            color: #ffffff;
+            font-family: 'Traditional Arabic', Georgia, serif;
+            text-shadow: 0 0 10px rgba(255,255,255,0.2);
+        }
+
+        .uni-name-en {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text-neon);
+            text-transform: uppercase;
+            margin: 0 0 15px 0;
+        }
+
+        .faculty-tag {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--cyber-cyan);
+            display: inline-block;
+            padding: 6px 24px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-top: 5px;
+            font-weight: 600;
+            border: 1px solid var(--border-cyber);
+            letter-spacing: 1px;
+        }
+
+        .report-title {
+            font-size: 46px;
+            font-weight: 900;
+            color: transparent;
+            background: linear-gradient(135deg, #ffffff 30%, var(--cyber-cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            margin: 35px 0 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .course-code {
+            font-size: 16px;
+            color: var(--cyber-blue);
+            font-weight: 600;
+            margin-bottom: 30px;
+            letter-spacing: 0.5px;
+        }
+
+        /* OVAL Profile Frame at Top Right */
+        .profile-frame {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 120px;
+            height: 160px;
+            border-radius: 50%; /* Menjadikan bentuk bujur/oval */
+            border: 2px solid var(--cyber-cyan);
+            background-color: rgba(6, 11, 19, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cyber-cyan);
+            font-size: 11px;
+            letter-spacing: 1px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+            z-index: 10;
+        }
+
+        .profile-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Student Info Table (Centered) */
+        .info-table-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .info-table {
+            width: 100%;
+            max-width: 450px;
+            border-collapse: collapse;
+            text-align: left;
+            background: rgba(255,255,255,0.02);
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .info-table td {
+            padding: 12px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 14px;
+        }
+
+        .info-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: var(--cyber-cyan);
+            letter-spacing: 1px;
+            font-size: 12px;
+            width: 35%;
+        }
+
+        .info-value {
+            color: var(--text-neon);
+            font-weight: 500;
+        }
+
+        /* Content Headers */
+        h2 {
+            color: var(--text-neon);
+            font-size: 20px;
+            margin-top: 50px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border-cyber);
+            padding-bottom: 8px;
+        }
+
+        h2::before {
+            content: '// ';
+            color: var(--cyber-cyan);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        h3 {
+            color: var(--cyber-cyan);
+            font-size: 16px;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        p {
+            text-align: justify;
+            margin-bottom: 20px;
+            font-size: 15px;
+            color: #cbd5e1;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-bottom: 25px;
+        }
+
+        li {
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: #cbd5e1;
+        }
+
+        strong {
+            color: var(--text-neon);
+        }
+
+        /* Modern Dashboard Data Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            font-size: 14px;
+            background: rgba(6, 11, 19, 0.4);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-cyber);
+        }
+
+        .data-table th {
+            background-color: rgba(59, 130, 246, 0.15);
+            color: var(--cyber-cyan);
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border-cyber);
+        }
+
+        .data-table td {
+            padding: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            vertical-align: top;
+            color: #cbd5e1;
+        }
+
+        .data-table tr:hover {
+            background-color: rgba(0, 242, 254, 0.02);
+        }
+
+        /* Callout Grid Cards */
+        .highlight-card {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.07), rgba(0, 242, 254, 0.02));
+            border-radius: 8px;
+            padding: 25px;
+            border: 1px solid var(--border-cyber);
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .highlight-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--cyber-cyan);
+        }
+
+        .caption-text {
+            font-style: italic;
+            color: var(--cyber-blue);
+            font-size: 13px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .caption-text::before {
+            content: '[EVIDENCE] ';
+            font-weight: bold;
+            font-family: monospace;
+            margin-right: 5px;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 12px;
+            color: rgba(148, 163, 184, 0.5);
+            margin-top: 60px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 20px;
+            letter-spacing: 1px;
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                color: #000000;
+            }
+            .container {
+                box-shadow: none;
+                margin: 0;
+                max-width: 100%;
+                border: none;
+                padding: 0;
+            }
+            h2, h3, .info-label, .data-table th {
+                color: #000000 !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .profile-frame {
+                position: relative;
+                margin: 0 auto 20px auto;
+            }
+        }
+
+        /* --- START: INI ADALAH TAMBAHAN CSS BARU UNTUK GAMBAR BUKTI --- */
+        .evidence-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 15px auto;
+            border: 1px solid var(--border-cyber);
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.1);
+            border-radius: 4px;
+        }
+        /* --- END: CSS BARU --- */
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="terminal-header">
+        <span>SECURE NODE: UniSZA_FIK_CSA30203</span>
+        <span>STATUS: ACTIVE_MONITORING</span>
+    </div>
+
+    <div class="header-section">
+        
+        <div class="profile-frame">
+            <img src="norhakim.jpg" alt="Muhammad Norhakim">
+            </div>
+
+        <div class="uni-name-ar">يونيورسيتي سلطان زين العابدين</div>
+        <div class="uni-name-en">Universiti Sultan Zainal Abidin</div>
+        <div class="faculty-tag">FACULTY OF INFORMATICS AND COMPUTING</div>
+        
+        <div class="report-title">Individual E-Portfolio</div>
+        <div class="course-code">Special Topics in Computer Network Security (CSA30203)</div>
+        
+        <p style="text-align:center; margin-bottom: 5px; font-size: 14px;"><strong>SEMESTER 2 2025/2026</strong></p>
+
+        <div class="info-table-container">
+            <table class="info-table">
+                <tr>
+                    <td class="info-label">NAME:</td>
+                    <td class="info-value">MUHAMMAD NORHAKIM BIN NORMAN</td>
+                </tr>
+                
+            </table>
+        </div>
+    </div>
+
+    <h2>1.0 INTRODUCTION</h2>
+    <div class="highlight-card">
+        This portfolio encapsulates my deliberate professional path toward a job as a <strong>Security Operations Center (SOC) Analyst</strong>, uniquely fueled by my specialized academic foundation in <em>Internet Computing</em> and secure web application development.
+    </div>
+    <p>In an era of rapid digital transformation and exponential growth of the Internet of Things (IoT), the need for proactive and effective cybersecurity defense has reached new heights. The following sections provide a comprehensive and systematic overview of this professional path, including an in-depth look at the SOC Analyst role, a critical self-assessment of my existing technical and professional skills, a five-year career development plan, solid evidence of academic progress, and a critical personal evaluation. Ultimately, this document demonstrates my preparedness to identify, assess, and mitigate modern cyber threats in a corporate setting.</p>
+
+    <h2>2.0 CAREER EXPLORATION - SECURITY OPERATIONS CENTER (SOC) ANALYST</h2>
+    
+    <h3>2.1 Role Overview & Job Responsibilities</h3>
+    <p>A Security Operations Center (SOC) Analyst is a critical component of any organization's both reactive and proactive cybersecurity defense strategy. Operating within a dynamic, 24/7 environment, a SOC Analyst serves as a company's digital eyes and ears, monitoring, detecting threats, and responding to incidents throughout the whole IT infrastructure. </p>
+    <p>The role is traditionally divided into tiers. As an entry-level (Tier 1) analyst, daily tasks involve regularly monitoring security dashboards and analyzing large amounts of alerts generated by Security Information and Event Management (SIEM) products like <strong>Splunk</strong>, <strong>Microsoft Sentinel</strong>, and <strong>IBM QRadar</strong>. Beyond monitoring, the primary task is "alert triage"—the important process of examining log data to figure out between false positives (benign network activities) and serious security breaches. When a valid threat is detected, the analyst follows established incident response playbooks to contain it (such as isolating an infected endpoint from the corporate network) and escalates complicated attacks to Tier 2 Incident Responders. Furthermore, modern SOC analysts actively use threat intelligence feeds and frameworks such as the Cyber Kill Chain to better understand attacker techniques, allowing them to seek for hidden threats rather than simply responding to alerts.</p>
+
+    <h3>2.2 Required Skills</h3>
+    <ul>
+        <li><strong>Technical Proficiencies:</strong> Because most attacks happen via the network, a thorough understanding of network architecture and protocols (TCP/IP, DNS, HTTP/S) is required. Analysts must be able to use packet analysis tools such as Wireshark and understand logs from firewalls, intrusion detection and prevention systems (IDS/IPS), and antivirus platforms. To examine endpoint threats, a solid understanding of several operating systems, especially the Linux command line and Windows internals, is necessary. Basic scripting abilities (such as Python or Bash) are also highly valuable for automating repetitive monitoring activities.</li>
+        <li><strong>Analytical Capabilities:</strong> Cyber attacks rarely reveal themselves openly. Analysts must have strong critical thinking and pattern recognition abilities in order to link seemingly unrelated data points from numerous system logs and identify a stealthy, coordinated attack.</li>
+        <li><strong>Soft Skills:</strong> Clear and precise communication is crucial, as analysts must create detailed incident reports that are understandable by both technical teams and non-technical management. Furthermore, the capacity to retain composure under the great pressure of an ongoing data breach, combined with a commitment to constant learning to keep up with emerging viruses, is critical.</li>
+    </ul>
+
+    <h3>2.3 Relevance to Modern Cybersecurity (The IoT Perspective)</h3>
+    <p>In today's digital landscape, the traditional perimeter of a company's network is rapidly disappearing, due largely to the tremendous expansion of the Internet of Things. As an Internet Computing student at UniSZA, I've been studying this paradigm shift deeply. Through core courses such as Internet of Things, Distributed Computing Systems, and Computer Networks, I discovered a critical flaw in modern cybersecurity: IoT devices, which range from smart office sensors to industrial control systems, are frequently deployed with minimal, hardcoded, or easily exploitable security settings. </p>
+    <p>These devices significantly increase an organization's attack surface and are regularly used by threat actors to create enormous, destructive botnets (such as the Mirai botnet) or to serve as a backdoor into a secure corporate network. As a result, a modern SOC Analyst cannot limit their focus to classic laptops and servers; they must be able to handle the huge amount of telemetry data generated by thousands of connected devices. My specialized academic experience gives me a distinct advantage: because I am intimately familiar with the underlying architecture and lightweight communication protocols used by these devices (such as MQTT and CoAP), I am uniquely qualified to distinguish between regular IoT operational traffic and abnormal, perhaps malicious activity. This contextual understanding elevates me from a general IT graduate to a specialist asset capable of defending the next generation of smart, networked organizational environments.</p>
+
+    <h2>3.0 PERSONAL SKILLS ASSESSMENT</h2>
+    
+    <h3>3.1 Identification of Current Technical Skills</h3>
+    <p>Throughout my academic career in the Bachelor of Computer Science (Internet Computing) program at UniSZA, I have established a strong technological foundation across multiple areas required for a SOC Analyst role:</p>
+    <ul>
+        <li><strong>Networking and Security Foundations:</strong> Courses like Computer Networks (CSW20203), Information Security (CSF30103), and Security Management (CSA23503) helped me develop a solid understanding of protocol suites (TCP/IP), network vulnerabilities, and the administrative controls needed to secure an enterprise environment.</li>
+        <li><strong>IoT and Distributed Systems Expertise:</strong> My specialty in Internet of Things (CSW20403) and Distributed Computing Systems (CSW20103) allows me to evaluate how edge devices communicate with the cloud, which is critical for monitoring non-traditional network endpoints.</li>
+        <li><strong>Programming and Scripting Skills:</strong> My proficiency in Programming Fundamentals (CSF11603) and Object-Oriented Programming (CSF12403) has provided me with the logic needed to understand program behavior, perform basic malware analysis, and automate security procedures.</li>
+        <li><strong>Infrastructure and Cloud Computing:</strong> Knowledge learned from Cloud Computing Architecture (CSW30103) and Operating Systems (CSF21103) allows me to navigate and monitor a variety of virtualized and cloud-based infrastructures.</li>
+    </ul>
+
+    <h3>3.2 Soft Skills Assessment</h3>
+    <p>Beyond technicalities, the SOC setting requires excellent social and cognitive skills, which I have earned via my academic experience:</p>
+    <ul>
+        <li><strong>Analytical Thinking and Problem Solving:</strong> Courses like Algorithms Design and Analysis (CSF20203) and System Analysis and Design (ITF21203) trained me to approach difficult problems systematically, which is essential for identifying the fundamental causes of security events.</li>
+        <li><strong>Team Collaboration and Communication:</strong> Participating in large-scale group projects, particularly in Software Engineering (CSF34103), has improved my capacity to cooperate with various team members and clearly convey technical findings to stakeholders.</li>
+        <li><strong>Ethical Awareness and Professionalism:</strong> Practice in Computer Science (CSF12803) taught me the value of ethics and data privacy, both of which are critical while dealing with sensitive corporate information as a security expert.</li>
+    </ul>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th style="width: 30%;">Industry Requirement (SOC Analyst)</th>
+                <th style="width: 35%;">My Current Status (UniSZA Student)</th>
+                <th style="width: 35%;">Action Plan to Bridge the Gap</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>SIEM Tool Proficiency</strong><br>(e.g., Splunk, IBM QRadar, Sentinel)</td>
+                <td>Theoretical understanding of log management and security monitoring from Security Management.</td>
+                <td>I plan to utilize community editions of Splunk and engage in hands-on labs (e.g., TryHackMe or RangeForce) to gain practical experience.</td>
+            </tr>
+            <tr>
+                <td><strong>Advanced Packet Analysis</strong><br>(Using Wireshark/Tcpdump)</td>
+                <td>Solid grasp of network protocols and traffic flow from Computer Networks course.</td>
+                <td>I will practice capturing and analyzing real-time traffic in a lab environment to identify specific attack signatures (e.g., SQL injection or DDoS).</td>
+            </tr>
+            <tr>
+                <td><strong>Professional Cybersecurity Certifications</strong></td>
+                <td>Pursuing a specialized degree in Internet Computing.</td>
+                <td>Post-graduation, I aim to obtain entry-level certifications such as Cisco Certified Support Technician (CCST) Cybersecurity or CompTIA Security+.</td>
+            </tr>
+            <tr>
+                <td><strong>Practical Incident Response Experience</strong></td>
+                <td>Knowledge of the attack lifecycle and threat landscapes from Special Topics in Computer Network Security.</td>
+                <td>I will participate in Capture The Flag (CTF) competitions and simulated "Blue Team" exercises to experience real-world attack scenarios.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>4.0 CAREER DEVELOPMENT PLAN</h2>
+    <p>To bridge the gap between my existing academic knowledge and the market needs for a SOC Analyst, I've developed a five-year career growth strategy focusing on obtaining qualifications, tools, and experience:</p>
+    
+    <h3>1. Short-Term Goals (Next 1-2 Years: Academic Completion and Foundation)</h3>
+    <ul>
+        <li><strong>Academic Focus & FYP:</strong> Successfully graduate from UniSZA with a Bachelor's degree in Internet Computing. For my Final Year Project (FYP), I am developing a Mental Health Website using the Laravel framework, focusing heavily on Web Application Security. By implementing secure authentication, data encryption, and mitigating common web vulnerabilities (OWASP Top 10 like SQL Injection and XSS), I am learning how to protect highly sensitive medical and personal data. This hands-on developer experience will significantly enhance my ability to detect and respond to web-based cyberattacks.</li>
+        <li><strong>Hands-on Practice:</strong> Actively participate in online practical platforms such as TryHackMe (completing the SOC Level 1 Learning Path) and Cyber Defenders to gain simulated experience in investigating network alerts and analyzing logs.</li>
+        <li><strong>Entry-Level Certifications:</strong> Prepare for and pass the CompTIA Security+ or Cisco Certified Support Technician (CCST) Cybersecurity exam before graduation to validate my foundational security knowledge.</li>
+    </ul>
+
+    <h3>2. Long-Term Goals (Next 3-5 Years: Industry Entry and Specialization)</h3>
+    <ul>
+        <li><strong>Career Start (Year 3):</strong> Find an entry-level position as a Tier 1 SOC Analyst or Junior Network Security Analyst, concentrating on mastering enterprise SIEM solutions (Splunk or Microsoft Sentinel) and real-world incident response playbooks.</li>
+        <li><strong>Advanced Certifications (Year 4):</strong> Once I have gained industry experience, I hope to obtain the CompTIA Cybersecurity Analyst (CySA+) or Cisco CyberOps Associate certifications to demonstrate my expertise in behavioral analytics.</li>
+        <li><strong>Specialization (Year 5):</strong> Advance to Tier 2 SOC Analyst or IoT Security Specialist, using my UniSZA background in Distributed Systems to assist firms in developing safe architectures for smart devices and cloud-connected sensors.</li>
+    </ul>
+
+    <h3>3. Tools and Technologies to Master</h3>
+    <ul>
+        <li><strong>SIEM & Log Analysis:</strong> Splunk (via Splunk Boss of the SOC community challenges) and ELK Stack.</li>
+        <li><strong>Network Analysis:</strong> Wireshark and Zeek for deep packet inspection.</li>
+        <li><strong>Scripting:</strong> Python for automating repetitive log analysis tasks.</li>
+    </ul>
+
+    <h2>5.0 EVIDENCE OF LEARNING</h2>
+    
+    <h3>5.1 Academic Excellence in Core Security Subjects</h3>
+    <div class="highlight-card">
+    <img src="r1.png" alt="UniSZA Academic Transcript - Core Security Subjects" class="evidence-image">
+    <img src="r2.png" alt="UniSZA Academic Transcript - Core Security Subjects" class="evidence-image">
+
+    <p style="margin: 0;">This transcript demonstrates my strong academic foundation in subjects crucial for a SOC Analyst, particularly  Internet of Things and Network and Security Fundamentals during my studies at UniSZA.</p>
+    </div>
+
+    <h3>5.2 Final Year Project: Secure Web Development (Laravel)</h3>
+    <div class="highlight-card">
+    <img src="fyp.png" alt="Mental Health Website Project Evidence" class="evidence-image">
+    <p style="margin: 0;">This is a snippet of my Final Year Project—a Mental Health Website developed using Laravel. Building this project provided me with practical experience in implementing Web Application Security, such as secure user authentication, password hashing, and protecting sensitive user data against common vulnerabilities like SQL Injection and Cross-Site Scripting (XSS).</p>
+    </div>
+
+    <h3>5.3 Workshops, Clubs, and Certifications</h3>
+    <div class="highlight-card">
+        <div class="caption-text">Certificates of Participation & Activity Involvement</div>
+        <ul>
+            <li style="margin: 0 0 10px 0;"><strong>UniSZA Robopro Program Participation:</strong> Participating in a robotics program organized by UniSZA Robopro provided me with foundational hands-on exposure to hardware components and embedded systems. This practical experience gave me a valuable glimpse into how edge devices and IoT systems operate, complementing my academic background in Internet Computing.</li>
+            <li style="margin: 0 0 10px 0;"><strong>Hackathon Participation:</strong> Participated in a competitive hackathon, requiring rapid prototyping and coding within strict time constraints. This experience significantly sharpened my analytical thinking, teamwork, and problem-solving skills under pressure—skills that directly translate to the high-pressure environment of a SOC during an active threat incident response.</li>
+            <li style="margin: 0;"><strong>Continuous Learning & Practical Labs:</strong> Demonstrates my proactive approach to bridging the gap between academic theory and practical industry requirements by engaging in independent research on emerging cyber threats and fully utilizing practical lab sessions provided throughout my university courses.</li>
+        </ul>
+    </div>
+
+    <h2>6.0 PERSONAL REFLECTION</h2>
+    
+    <h3>1. My Dream Company: TM ONE (CYDEC)</h3>
+    <p>My ultimate career ambition is to join TM ONE's Cyber Defence Centre (CYDEC) as a SOC Analyst. TM ONE is Malaysia's premier digital and cybersecurity service provider, responsible for protecting massive enterprise networks and crucial national infrastructure. I want to work here because CYDEC has an innovative, intelligence-driven SOC that runs 24 hours a day, seven days a week. Being surrounded by top-tier security professionals and working with a wide range of high-level cyber threats will dramatically accelerate my development.</p>
+
+    <h3>2. The Value I Bring to the Company</h3>
+    <p>Although I am newly graduated, I provide a unique hybrid perspective to the team. My academic focus in Internet Computing (IoT) and hands-on experience designing safe web apps using Laravel indicate that I am not simply thinking about security from a networking perspective. I understand how current applications are developed and edge devices communicate. This enables me to review security logs and potential breaches from a developer's perspective, making me extremely successful at identifying application-layer and IoT-based attacks.</p>
+
+    <h3>3. Personal Strengths and Weaknesses</h3>
+    <ul>
+        <li><strong>Strength:</strong> My greatest strength is analytical adaptability. Whether I'm analyzing network protocols or developing code, I am able to quickly understand and apply new logical concepts. Furthermore, I have a strong "security-first" approach, as seen by my handling of highly sensitive data during my Mental Health FYP.</li>
+        <li><strong>Weaknesses:</strong> My greatest shortcoming right now is a lack of real-world enterprise experience, particularly dealing with large-scale incidents under intense pressure. However, I am actively minimizing this by participating in simulated SOC situations (such as TryHackMe) and working toward CompTIA Security+ certification to increase my practical confidence.</li>
+    </ul>
+
+    <h3>4. Why Should They Hire Me?</h3>
+    <p>TM ONE should hire me because I possess a rare blend of secure application development insight and a strong grounding in Internet Computing. This specialized knowledge enables me to effectively monitor and defend both traditional IT infrastructure and the rapidly expanding operational landscape of smart, cloud-connected IoT environments.</p>
+
+    <h2>7.0 CONCLUSION</h2>
+    <p>Finally, creating this e-portfolio has provided me with a clear and well-structured roadmap for my future career as a SOC Analyst. By combining my academic background in Internet Computing and practical experience in secure web development—specifically, my Laravel-based Mental Health Final Year Project—with the rigorous demands of network security, I am uniquely positioned to understand both the development and operational aspects of cybersecurity. </p>
+    <p>While I recognize the gap between my current academic knowledge and the advanced requirements of the cybersecurity industry, my comprehensive development plan will guide my next steps. By actively pursuing hands-on lab experiences, obtaining foundational certifications like CompTIA Security+, and continuously learning about emerging IoT vulnerabilities, I am confident in my ability to bridge this gap. I am highly motivated to step into the cybersecurity field, continuously grow as a security professional, and ultimately contribute to defending critical digital infrastructures at leading organizations such as TM ONE CYDEC.</p>
+
+    
+
+</div>
+
+</body>
+</html>
